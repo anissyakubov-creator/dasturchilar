@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ziyo Ta'lim — O'quv Markazi Ilovasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Mobil skrollbarni yashirish */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Silliq o'tishlar */
+        .tab-content {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-200 dark:bg-slate-950 flex justify-center min-h-screen font-sans text-slate-800 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Mobil ilova konteyneri (max-width: 480px markazda) -->
+    <div id="app" class="w-full max-w-[480px] bg-slate-50 dark:bg-slate-900 min-h-screen relative shadow-2xl flex flex-col overflow-x-hidden">
+
+        <!-- Yuqori Header -->
+        <header class="sticky top-0 z-30 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md px-5 py-4 flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-brand-500/30">
+                    <i class="ph-bold ph-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight tracking-tight text-slate-900 dark:text-white">Ziyo Ta'lim</h1>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">O'quv markazi ilovasi</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <!-- Bildirishnoma tugmasi -->
+                <button onclick="showToast('Yangi bildirishnoma yo\'q')" class="relative w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    <i class="ph ph-bell text-xl"></i>
+                    <span class="absolute top-2 right-2.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white dark:ring-slate-800"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Asosiy Kontent Qismi (Pastki navigatsiya uchun pb-24) -->
+        <main class="flex-1 px-5 pt-4 pb-24 overflow-y-auto no-scrollbar">
+
+            <!-- ================= 1. BOSH SAHIFA ================= -->
+            <section id="tab-home" class="tab-content space-y-5">
+                <!-- Salomlashuv -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Xush kelibsiz 👋</p>
+                        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Sardorbek Alimov</h2>
+                    </div>
+                    <img src="https://placehold.co/100x100/4f46e5/ffffff?text=SA" alt="Avatar" class="w-12 h-12 rounded-full object-cover ring-2 ring-brand-500/30 shadow-sm">
+                </div>
+
+                <!-- Qidiruv satri -->
+                <div class="relative">
+                    <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                    <input id="home-search" type="text" oninput="handleHomeSearch(this.value)" placeholder="Kurs, fan yoki o'qituvchi qidirish..." class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm transition">
+                </div>
+
+                <!-- Tezkor statistika -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700/80 shadow-sm text-center">
+                        <div class="w-8 h-8 mx-auto mb-1.5 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                            <i class="ph-bold ph-books text-lg"></i>
+                        </div>
+                        <p class="text-xl font-bold text-slate-900 dark:text-white">3 ta</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Faol kurslar</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700/80 shadow-sm text-center">
+                        <div class="w-8 h-8 mx-auto mb-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i class="ph-bold ph-check-circle text-lg"></i>
+                        </div>
+                        <p class="text-xl font-bold text-slate-900 dark:text-white">94%</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Davomat</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700/80 shadow-sm text-center">
+                        <div class="w-8 h-8 mx-auto mb-1.5 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                            <i class="ph-bold ph-star text-lg"></i>
+                        </div>
+                        <p class="text-xl font-bold text-slate-900 dark:text-white">850</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Reyting balli</p>
+                    </div>
+                </div>
+
+                <!-- Yaqinlashayotgan dars eslatmasi -->
+                <div class="bg-gradient-to-br from-brand-600 to-purple-600 rounded-3xl p-5 text-white shadow-lg shadow-brand-500/25 relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 bg-white/10 rounded-full blur-xl"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-[11px] font-semibold flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                            Yaqinlashayotgan dars
+                        </span>
+                        <span class="text-xs font-medium text-indigo-100">Bugun, 14:00</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Frontend Dasturlash (React)</h3>
+                    <p class="text-xs text-indigo-100 mb-4 flex items-center gap-3">
+                        <span><i class="ph ph-map-pin"></i> 304-xona</span>
+                        <span><i class="ph ph-user"></i> Jasur Qodirov</span>
+                    </p>
+                    <button onclick="switchTab('schedule')" class="w-full py-2.5 rounded-xl bg-white text-brand-700 font-semibold text-sm hover:bg-indigo-50 transition shadow-sm flex items-center justify-center gap-1.5">
+                        Jadvalni ko'rish <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Mashhur kurslar -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white">Mashhur kurslar</h3>
+                        <button onclick="switchTab('courses')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Barchasi</button>
+                    </div>
+                    <div id="popular-courses-list" class="space-y-3">
+                        <!-- JS orqali to'ldiriladi -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 2. KURSLAR ================= -->
+            <section id="tab-courses" class="tab-content hidden space-y-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Kurslar katalogi</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">O'zingizga mos yo'nalishni tanlang va yoziling</p>
+                </div>
+
+                <!-- Qidiruv -->
+                <div class="relative">
+                    <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                    <input id="course-search" type="text" oninput="renderCourses()" placeholder="Kurs nomini yozing..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm">
+                </div>
+
+                <!-- Kategoriyalar filtri -->
+                <div id="category-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="setCategory('Barchasi')" data-cat="Barchasi" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-brand-600 text-white shadow-sm transition">Barchasi</button>
+                    <button onclick="setCategory('IT va Dasturlash')" data-cat="IT va Dasturlash" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">IT va Dasturlash</button>
+                    <button onclick="setCategory('Tillar')" data-cat="Tillar" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">Tillar</button>
+                    <button onclick="setCategory('Matematika')" data-cat="Matematika" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">Matematika</button>
+                    <button onclick="setCategory('Dizayn')" data-cat="Dizayn" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">Dizayn</button>
+                </div>
+
+                <!-- Kurslar ro'yxati -->
+                <div id="courses-list" class="space-y-3.5 pt-1">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+            </section>
+
+            <!-- ================= 3. DARS JADVALI ================= -->
+            <section id="tab-schedule" class="tab-content hidden space-y-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Dars jadvali</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Haftalik mashg'ulotlar va xonalar ro'yxati</p>
+                </div>
+
+                <!-- Hafta kunlari selektori -->
+                <div id="days-selector" class="grid grid-cols-6 gap-2 bg-white dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200/70 dark:border-slate-700 shadow-sm">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+
+                <!-- Tanlangan kun darslari -->
+                <div id="schedule-list" class="space-y-3 pt-1">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+            </section>
+
+            <!-- ================= 4. PROFIL ================= -->
+            <section id="tab-profile" class="tab-content hidden space-y-5">
+                <!-- O'quvchi kartochkasi -->
+                <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-sm flex items-center gap-4">
+                    <img src="https://placehold.co/120x120/4f46e5/ffffff?text=SA" alt="Avatar" class="w-16 h-16 rounded-2xl object-cover shadow-md">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white">Sardorbek Alimov</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">+998 90 123 45 67</p>
+                        <div class="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 text-[11px] font-semibold">
+                            <i class="ph-bold ph-student"></i> ID: ZT-2026-041
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sozlamalar (Dark Mode) -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm divide-y divide-slate-100 dark:divide-slate-700/70">
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <i class="ph-bold ph-moon text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold">Qorong'u rejim (Dark Mode)</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Ko'zlar uchun qulay ko'rinish</p>
+                            </div>
+                        </div>
+                        <button onclick="toggleDarkMode()" id="dark-mode-toggle" class="w-12 h-6 rounded-full bg-slate-300 dark:bg-brand-600 p-1 transition-colors duration-300 relative flex items-center">
+                            <span id="dark-mode-dot" class="w-4 h-4 rounded-full bg-white shadow-sm transform transition-transform duration-300 dark:translate-x-6"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- To'lovlar tarixi -->
+                <div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2.5">To'lovlar tarixi</h3>
+                    <div class="space-y-2.5">
+                        <div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-semibold">Frontend Dasturlash</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">12 Dekabr, 2026</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-bold">800 000 so'm</p>
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">To'langan</span>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-semibold">IELTS Intensive</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">20 Dekabr, 2026</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-bold">650 000 so'm</p>
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">Kutilmoqda</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sertifikatlar -->
+                <div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2.5">Sertifikatlarim</h3>
+                    <div class="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 p-4 rounded-2xl border border-amber-200/70 dark:border-amber-700/40 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm">
+                                <i class="ph-bold ph-certificate text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-900 dark:text-white">Web Dasturlash (Asosiy)</p>
+                                <p class="text-[11px] text-slate-600 dark:text-slate-400">Berilgan: Noyabr 2026</p>
+                            </div>
+                        </div>
+                        <button onclick="showToast('Sertifikat yuklab olindi!')" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 text-amber-600 flex items-center justify-center shadow-sm hover:scale-105 transition">
+                            <i class="ph-bold ph-download-simple text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================= PASTKI NAVIGATSIYA PANELI ================= -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 px-2 py-2 flex items-center justify-around z-40">
+            <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-brand-600 dark:text-brand-400 transition">
+                <i class="ph-fill ph-house text-2xl"></i>
+                <span class="text-[11px] font-semibold">Asosiy</span>
+            </button>
+            <button onclick="switchTab('courses')" data-tab="courses" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-slate-400 dark:text-slate-500 transition">
+                <i class="ph ph-books text-2xl"></i>
+                <span class="text-[11px] font-medium">Kurslar</span>
+            </button>
+            <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-slate-400 dark:text-slate-500 transition">
+                <i class="ph ph-calendar-blank text-2xl"></i>
+                <span class="text-[11px] font-medium">Jadval</span>
+            </button>
+            <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-slate-400 dark:text-slate-500 transition">
+                <i class="ph ph-user text-2xl"></i>
+                <span class="text-[11px] font-medium">Profil</span>
+            </button>
+        </nav>
+
+        <!-- ================= KURSGA YOZILISH MODALI ================= -->
+        <div id="enroll-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+            <div class="w-full max-w-[440px] bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-2xl transform transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Kursga yozilish</h3>
+                    <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition">
+                        <i class="ph-bold ph-x"></i>
+                    </button>
+                </div>
+                <p id="modal-course-name" class="text-sm font-semibold text-brand-600 dark:text-brand-400 mb-4 bg-brand-50 dark:bg-brand-900/30 p-3 rounded-xl"></p>
+                
+                <form onsubmit="submitEnrollment(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ism va familiyangiz</label>
+                        <input id="enroll-name" type="text" required placeholder="Masalan: Azizbek Karimov" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Telefon raqamingiz</label>
+                        <input id="enroll-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 mt-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-brand-500/30 transition">
+                        Ariza qoldirish
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast xabarnoma -->
+        <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl flex items-center gap-2 transition-all">
+            <i class="ph-bold ph-check-circle text-emerald-400 dark:text-emerald-600 text-base"></i>
+            <span id="toast-msg">Muvaffaqiyatli bajarildi</span>
+        </div>
+
+    </div>
+
+    <script>
+        // --- MA'LUMOTLAR BAZASI ---
+        const coursesData = [
+            {
+                id: 1,
+                title: "Frontend Dasturlash (React)",
+                category: "IT va Dasturlash",
+                price: "800 000 so'm/oy",
+                duration: "6 oy",
+                teacher: "Jasur Qodirov",
+                icon: "ph-code",
+                color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400",
+                popular: true
+            },
+            {
+                id: 2,
+                title: "IELTS Intensive (7.0+)",
+                category: "Tillar",
+                price: "650 000 so'm/oy",
+                duration: "4 oy",
+                teacher: "Malika Usmonova",
+                icon: "ph-translate",
+                color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400",
+                popular: true
+            },
+            {
+                id: 3,
+                title: "UI/UX Grafik Dizayn",
+                category: "Dizayn",
+                price: "750 000 so'm/oy",
+                duration: "5 oy",
+                teacher: "Bobur Rahimov",
+                icon: "ph-paint-brush",
+                color: "bg-pink-100 text-pink-600 dark:bg-pink-900/40 dark:text-pink-400",
+                popular: true
+            },
+            {
+                id: 4,
+                title: "Python & Backend",
+                category: "IT va Dasturlash",
+                price: "850 000 so'm/oy",
+                duration: "7 oy",
+                teacher: "Sardor Mirzaev",
+                icon: "ph-terminal-window",
+                color: "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400",
+                popular: false
+            },
+            {
+                id: 5,
+                title: "Oliy Matematika (DTM)",
+                category: "Matematika",
+                price: "500 000 so'm/oy",
+                duration: "8 oy",
+                teacher: "Olimjon Tursunov",
+                icon: "ph-calculator",
+                color: "bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400",
+                popular: false
+            }
+        ];
+
+        const scheduleData = {
+            "Du": [
+                { time: "09:00 - 10:30", subject: "IELTS Intensive", room: "201-xona", teacher: "Malika Usmonova", status: "Tugallangan" },
+                { time: "14:00 - 16:00", subject: "Frontend Dasturlash", room: "304-xona", teacher: "Jasur Qodirov", status: "Yaqinda" }
+            ],
+            "Se": [
+                { time: "10:00 - 11:30", subject: "Oliy Matematika", room: "105-xona", teacher: "Olimjon Tursunov", status: "Tugallangan" },
+                { time: "15:00 - 17:00", subject: "UI/UX Dizayn", room: "302-xona", teacher: "Bobur Rahimov", status: "Yaqinda" }
+            ],
+            "Ch": [
+                { time: "09:00 - 10:30", subject: "IELTS Intensive", room: "201-xona", teacher: "Malika Usmonova", status: "Yaqinda" },
+                { time: "14:00 - 16:00", subject: "Frontend Dasturlash", room: "304-xona", teacher: "Jasur Qodirov", status: "Yaqinda" }
+            ],
+            "Pa": [
+                { time: "10:00 - 11:30", subject: "Oliy Matematika", room: "105-xona", teacher: "Olimjon Tursunov", status: "Yaqinda" },
+                { time: "15:00 - 17:00", subject: "UI/UX Dizayn", room: "302-xona", teacher: "Bobur Rahimov", status: "Yaqinda" }
+            ],
+            "Ju": [
+                { time: "09:00 - 10:30", subject: "IELTS Intensive", room: "201-xona", teacher: "Malika Usmonova", status: "Yaqinda" },
+                { time: "14:00 - 16:00", subject: "Frontend Dasturlash", room: "304-xona", teacher: "Jasur Qodirov", status: "Yaqinda" }
+            ],
+            "Sh": [
+                { time: "11:00 - 13:00", subject: "Speaking Club (Bepul)", room: "Katta zal", teacher: "Jamoa", status: "Yaqinda" }
+            ]
+        };
+
+        let activeCategory = "Barchasi";
+        let activeDay = "Du";
+
+        // --- TABLARNI ALMASHTIRISH ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const icon = btn.querySelector('i');
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('text-brand-600', 'dark:text-brand-400');
+                    btn.classList.remove('text-slate-400', 'dark:text-slate-500');
+                    icon.className = icon.className.replace('ph ', 'ph-fill ');
+                } else {
+                    btn.classList.remove('text-brand-600', 'dark:text-brand-400');
+                    btn.classList.add('text-slate-400', 'dark:text-slate-500');
+                    icon.className = icon.className.replace('ph-fill ', 'ph ');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- KURSLARNI CHIZISH ---
+        function createCourseCard(course) {
+            return `
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700/80 shadow-sm flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl ${course.color} flex items-center justify-center shrink-0">
+                                <i class="ph-bold ${course.icon} text-2xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">${course.category}</span>
+                                <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${course.title}</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+                        <span class="flex items-center gap-1"><i class="ph ph-clock"></i> ${course.duration}</span>
+                        <span class="flex items-center gap-1"><i class="ph ph-user"></i> ${course.teacher}</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/70">
+                        <span class="font-bold text-sm text-brand-600 dark:text-brand-400">${course.price}</span>
+                        <button onclick="openEnrollModal('${course.title}')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition shadow-sm">
+                            Yozilish
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPopularCourses() {
+            const container = document.getElementById('popular-courses-list');
+            const popular = coursesData.filter(c => c.popular);
+            container.innerHTML = popular.map(createCourseCard).join('');
+        }
+
+        function renderCourses() {
+            const query = document.getElementById('course-search').value.toLowerCase();
+            const container = document.getElementById('courses-list');
+            const filtered = coursesData.filter(c => {
+                const matchCat = activeCategory === "Barchasi" || c.category === activeCategory;
+                const matchQuery = c.title.toLowerCase().includes(query) || c.teacher.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">Hech qanday kurs topilmadi 😔</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map(createCourseCard).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-brand-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition";
+                }
+            });
+            renderCourses();
+        }
+
+        function handleHomeSearch(val) {
+            if (val.trim().length > 0) {
+                document.getElementById('course-search').value = val;
+                switchTab('courses');
+                renderCourses();
+            }
+        }
+
+        // --- DARS JADVALI ---
+        function renderDays() {
+            const days = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"];
+            const container = document.getElementById('days-selector');
+            container.innerHTML = days.map(day => `
+                <button onclick="selectDay('${day}')" class="py-2.5 rounded-xl text-xs font-bold transition ${day === activeDay ? 'bg-brand-600 text-white shadow-md' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700'}">
+                    ${day}
+                </button>
+            `).join('');
+        }
+
+        function selectDay(day) {
+            activeDay = day;
+            renderDays();
+            renderSchedule();
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('schedule-list');
+            const lessons = scheduleData[activeDay] || [];
+            container.innerHTML = lessons.map(lesson => {
+                const isDone = lesson.status === "Tugallangan";
+                return `
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex items-center gap-4">
+                        <div class="w-1.5 h-12 rounded-full ${isDone ? 'bg-slate-300 dark:bg-slate-600' : 'bg-brand-500'}"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold ${isDone ? 'text-slate-400' : 'text-brand-600 dark:text-brand-400'}">${lesson.time}</span>
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${isDone ? 'bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400' : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400'}">${lesson.status}</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-white">${lesson.subject}</h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-3">
+                                <span><i class="ph ph-map-pin"></i> ${lesson.room}</span>
+                                <span><i class="ph ph-user"></i> ${lesson.teacher}</span>
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- MODAL OYNA ---
+        function openEnrollModal(courseTitle) {
+            document.getElementById('modal-course-name').textContent = `Tanlangan kurs: ${courseTitle}`;
+            const modal = document.getElementById('enroll-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('enroll-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitEnrollment(e) {
+            e.preventDefault();
+            closeModal();
+            document.getElementById('enroll-name').value = '';
+            document.getElementById('enroll-phone').value = '';
+            showToast("Arizangiz qabul qilindi! Tez orada bog'lanamiz.");
+        }
+
+        // --- DARK MODE ---
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        // --- TOAST ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Ilovani ishga tushirish
+        window.onload = function() {
+            renderPopularCourses();
+            renderCourses();
+            renderDays();
+            renderSchedule();
+        };
+    </script>
+</body>
+</html>
